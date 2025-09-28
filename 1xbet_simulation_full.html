@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نسخة تجريبية شاملة 1xBet</title>
+<style>
+  body{margin:0;font-family:Tahoma, Arial, sans-serif;background:#071026;color:#fff}
+  header{padding:12px 16px;background:linear-gradient(90deg,#071428,#0b2740);display:flex;align-items:center;justify-content:space-between}
+  header h1{color:#ffcc00;font-size:18px;margin:0}
+  #main{display:flex;gap:16px;padding:16px}
+  nav{width:260px;background:#0e1624;border-radius:8px;padding:12px}
+  nav button{display:block;width:100%;margin:8px 0;padding:10px;border:none;border-radius:6px;background:transparent;color:#fff;text-align:left}
+  nav button.active{background:rgba(255,204,0,0.12)}
+  .content{flex:1;background:#0e1624;border-radius:8px;padding:16px;min-height:640px}
+  .section{display:none}.section.active{display:block}
+  input,select,button{padding:8px;border-radius:6px;border:0;font-size:14px}
+  input,select{background:#0b1622;color:#fff}
+  .card{background:#07101a;padding:12px;border-radius:8px;margin-bottom:12px}
+  .small{width:160px}
+  .center{text-align:center}
+  canvas{background:linear-gradient(#81b3ff,#d9f1ff);display:block;margin:0 auto;border-radius:8px}
+  .muted{color:#9aa4b2}
+</style>
+</head>
+<body>
+<header>
+  <h1>نسخة تجريبية شاملة 1xBet</h1>
+  <div class="muted">تجريبي - لا معاملات مالية حقيقية</div>
+</header>
+<div id="main">
+  <nav>
+    <div class="card center">
+      <div>المعرف الحالي (ID)</div>
+      <input id="globalId" class="small" />
+      <div style="margin-top:8px">رصيد: <span id="balance">0</span> جنيه</div>
+    </div>
+    <button data-target="predictions" class="active">توقعات المباريات</button>
+    <button data-target="plane">لعبة الطيارة</button>
+    <button data-target="apple">توقع مكان التفاحة</button>
+    <button data-target="roulette">الروليت</button>
+    <button data-target="wallet">محفظة / إيداع</button>
+  </nav>
+  <div class="content">
+    <div id="predictions" class="section active">
+      <h2>توقعات المباريات</h2>
+      <div class="card">
+        <h3>محلية</h3>
+        <div>الأهلي vs الزمالك</div>
+        <select id="pred_local">
+          <option value="فوز الأهلي">فوز الأهلي</option>
+          <option value="تعادل">تعادل</option>
+          <option value="فوز الزمالك">فوز الزمالك</option>
+        </select>
+        <button id="save_local">حفظ توقع</button>
+      </div>
+      <div class="card">
+        <h3>عالمية</h3>
+        <div>برشلونة vs ريال مدريد</div>
+        <select id="pred_global">
+          <option value="فوز برشلونة">فوز برشلونة</option>
+          <option value="تعادل">تعادل</option>
+          <option value="فوز ريال">فوز ريال مدريد</option>
+        </select>
+        <button id="save_global">حفظ توقع</button>
+      </div>
+      <div id="savedPreds" class="muted"></div>
+    </div>
+    <div id="plane" class="section">
+      <h2>لعبة الطيارة</h2>
+      <canvas id="planeCanvas" width="480" height="300"></canvas>
+      <div class="center">نقاط الجولة: <span id="planeScore">0</span></div>
+      <div class="center muted">عند الخسارة تُضاف للنقاط (محاكاة)</div>
+      <div class="center" style="margin-top:8px"><button id="startPlane">إعادة تشغيل</button></div>
+    </div>
+    <div id="apple" class="section">
+      <h2>توقع مكان التفاحة</h2>
+      <div class="card center">
+        <div class="muted">اختر صندوقاً (1 - 6). كل محاولة = 1 جنيه</div>
+        <div style="margin:8px">
+          <button class="appleBtn" data-val="1">1</button>
+          <button class="appleBtn" data-val="2">2</button>
+          <button class="appleBtn" data-val="3">3</button>
+          <button class="appleBtn" data-val="4">4</button>
+          <button class="appleBtn" data-val="5">5</button>
+          <button class="appleBtn" data-val="6">6</button>
+        </div>
+        <div id="appleMsg" class="muted" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <div id="roulette" class="section">
+      <h2>الروليت (تجريبي)</h2>
+      <div class="card center">
+        <div class="roulette-wheel">عجلة</div>
+        <div style="margin-top:8px"><button id="spinRoulette">تدوير</button></div>
+        <div id="rouletteMsg" class="muted" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <div id="wallet" class="section">
+      <h2>محفظة / إيداع (تجريبي)</h2>
+      <div class="card">
+        <div>رقم الاستقبال: <strong>+201026409926</strong></div>
+        <div style="margin-top:8px">المبلغ للإضافة (جنيه): <input id="depAmount" class="small" value="50" /></div>
+        <div style="margin-top:8px"><button id="showInstr">إظهار تعليمات التحويل</button> <button id="confirmDep">تم التحويل (محاكاة)</button></div>
+        <div id="walletMsg" class="muted" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// التبديل بين الأقسام
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+// ID والرصيد
+const idInput=document.getElementById('globalId'),balanceSpan=document.getElementById('balance');
+if(!localStorage.getItem('current_id'))localStorage.setItem('current_id','user_'+Math.floor(Math.random()*9000+1000));
+idInput.value=localStorage.getItem('current_id');
+function getKey(k){const id=idInput.value.trim();return id? id+'_'+k:null;}
+function getBalance(){return Number(localStorage.getItem(getKey('balance'))||0);}
+function setBalance(v){localStorage.setItem(getKey('balance'),v);updateUI();}
+function updateUI(){balanceSpan.innerText=getBalance();}
+idInput.addEventListener('change',()=>{localStorage.setItem('current_id',idInput.value.trim());updateUI();});
+updateUI();
+// توقعات مباريات
+document.getElementById('save_local').addEventListener('click',()=>{
+  localStorage.setItem(getKey('pred_local'),document.getElementById('pred_local').value);
+  document.getElementById('savedPreds').innerText='محلي: '+localStorage.getItem(getKey('pred_local'))+', عالمي: '+(localStorage.getItem(getKey('pred_global'))||'—');
+});
+document.getElementById('save_global').addEventListener('click',()=>{
+  localStorage.setItem(getKey('pred_global'),document.getElementById('pred_global').value);
+  document.getElementById('savedPreds').innerText='محلي: '+(localStorage.getItem(getKey('pred_local'))||'—')+', عالمي: '+localStorage.getItem(getKey('pred_global'));
+});
+</script>
+</body>
+</html>
